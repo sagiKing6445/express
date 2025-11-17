@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .calculator {
+      background-color: #fff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      width: 500px;
+      height: 300px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    input {
+      width: 80px;
+      padding: 8px;
+      margin: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <h2>Simple Calculator</h2>
+    <input type="number" id="a" placeholder="A">
+    <input type="string" id="action" placeholder="">
+    <input type="number" id="b" placeholder="B"><br>
+    
+    <button onclick="calculate()">calculate</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      const a = document.getElementById('a').value;
+      const b = document.getElementById('b').value;
+      const action = document.getElementById('action').value;
+
+      if(a === "" || b === "") {
+        alert("Please enter both numbers");
+        return;
+      }
+      if(action !== "+" && action !== "-" && action !== "*" && action !== "/") {
+        alert("Please enter a correct action");
+        return;
+      }
+
+      var myHeaders = new Headers();
+      myHeaders.append("Content-Type", "application/json");
+
+      var raw = JSON.stringify({ "a": a, "b": b , "action": action});
+
+      var requestOptions = {
+        method: 'POST',
+        headers: myHeaders,
+        body: raw,
+        redirect: 'follow'
+      };
+
+      fetch("http://localhost:3000/add/post", requestOptions)
+        .then(response => response.text())
+        .then(result => {
+          document.getElementById('result').innerText = "Result: " + result;
+        })
+        .catch(error => {
+          console.log('error', error);
+          document.getElementById('result').innerText = "Error occurred!";
+        });
+    }
+  </script>
+
+</body>
+</html>
